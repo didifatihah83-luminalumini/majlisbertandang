@@ -61,7 +61,8 @@ p{text-wrap:balance}
 .depan .nama{font-size:calc(13.4*var(--u));line-height:1.2;white-space:nowrap}
 .nama,h1 .hias,h2.hias,.kasih{background:var(--kilau);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .18em}
 .depan .tajuk{font-size:calc(4.8*var(--u))}
-.depan .tema{margin:0 0 calc(2.5*var(--u))}
+.depan .tema{margin:calc(2*var(--u)) 0 0}
+.depan .nama{margin-bottom:calc(1.5*var(--u))}
 .buka{position:absolute;z-index:6;left:50%;bottom:calc(5*min(1vw,.47vh,6.5px) + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:max(18px,calc(5.2*min(1vw,.47vh,6.5px)));cursor:pointer;transition:opacity .25s}
 .emas{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.4em 1.5em;border:0;background:var(--kilau);color:var(--dakwat);text-decoration:none;cursor:pointer;
 clip-path:polygon(11px 0,calc(100% - 11px) 0,calc(100% - 11px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 11px,100% 11px,100% calc(100% - 11px),calc(100% - 5px) calc(100% - 11px),calc(100% - 5px) calc(100% - 5px),calc(100% - 11px) calc(100% - 5px),calc(100% - 11px) 100%,11px 100%,11px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 11px),0 calc(100% - 11px),0 11px,5px 11px,5px 5px,11px 5px)}
@@ -182,16 +183,18 @@ main{overflow-x:clip}
   @keyframes pusing{to{transform:rotate(360deg)}}
   @keyframes kelip{50%{opacity:.25}}
   @keyframes buai{50%{transform:rotate(9deg)}}
-  .js .depan .bulan{animation:naik 2s cubic-bezier(.2,.7,.2,1) both}
-  .js .depan .hias{animation:tulis .9s 1.2s ease-in-out both}
-  .js .depan .nama{animation-duration:1.3s;animation-delay:1.5s}
-  .js .depan .tajuk{animation:timbul .8s 2.2s both}
-  .js .buka{animation:timbul .6s 1.6s backwards}
+  .js .depan .hias{animation:tulis .9s .2s ease-in-out both}
+  .js .depan .bulan{animation:naik 1.5s .9s cubic-bezier(.2,.7,.2,1) both}
+  .js .depan .nama{animation-duration:1.1s;animation-delay:1.9s}
+  .js .depan .tema{animation-duration:.8s;animation-delay:3.6s}
+  .js .depan .tajuk{animation:timbul .7s 2.9s both}
+  .js .depan .tajuk+.tajuk{animation-delay:3.2s}
+  .js .buka{animation:timbul .6s 4.2s backwards}
   .pagar{animation:pusing 150s linear infinite}
   .langit::after,.depan::before{animation:kelip 5s ease-in-out infinite}
   .js main .hias{clip-path:inset(-30% 105% -30% -5%)}
-  .js main .hias.nampak{animation:tulis 1.3s .15s ease-in-out both}
-  .js main .lembut{opacity:0;transition:opacity .9s .1s}
+  .js main .hias.nampak{animation:tulis 1s ease-in-out both}
+  .js main .lembut{opacity:0;transition:opacity .8s}
   .js main .lembut.nampak{opacity:1}
   .lagu[aria-pressed=true] svg{animation:buai 1.4s ease-in-out infinite}
 }
@@ -223,9 +226,9 @@ main{overflow-x:clip}
       <p class="hias">Majlis Perkahwinan</p>
       <div class="bulan"><svg class="cakera" viewBox="0 0 400 400" aria-hidden="true"><use href="#bulan"/><g class="pagar"><use href="#pagar"/></g></svg><div class="dalam"><svg class="huruf" viewBox="98 160 205 90" role="img" aria-label="Syin dan Fa, huruf awal Syafiq dan Fatihah"><path fill="#e6c77c" transform="translate(99.33 163.10) scale(0.09600 0.09600)" d="M739 309L744 298L753 297L764 305L774 321L781 343L783 370L779 423L768 471L750 509L742 519L731 527L719 532L692 534L662 525L630 506L598 543L559 565L515 570L510 615L506 637L496 678L490 697L474 732L450 765L420 793L349 838L272 865L193 873L106 856L42 809L4 734L0 706L1 671L7 631L19 585L37 538L60 489L65 483L70 481L76 482L80 487L81 493L56 561L44 609L45 639L75 700L129 738L203 750L315 739L404 701L465 639L462 597L447 547L422 493L418 483L417 474L419 466L457 396L463 390L472 392L487 409L502 434L511 453L568 449L611 415L641 342L646 335L653 334L663 341L667 360L663 390L684 400L707 406L731 408L730 403L722 389L721 378ZM636 106L640 102L646 100L664 106L698 125L718 140L722 145L723 151L721 156L678 225L673 229L668 230L662 228L648 217L621 201L593 245L589 249L583 250L511 206L507 202L506 197L508 192L552 127L563 122L583 128L611 144ZM573 5L577 2L583 0L600 5L623 17L645 31L658 44L659 50L657 56L614 124L609 128L604 129L598 126L528 81L527 76L529 71Z"/><path fill="#e6c77c" transform="translate(222.50 171.19) scale(0.10300 0.10300)" d="M725 223L738 246L749 273L757 301L763 331L768 366L771 401L771 427L768 450L762 470L739 508L702 544L652 577L594 606L526 631L454 650L380 664L308 673L243 676L117 659L34 607L1 522L0 510L1 484L6 455L18 414L27 392L38 376L48 366L56 361L63 363L67 369L66 379L41 442L45 484L70 515L141 548L239 562L356 556L469 535L581 500L684 453L709 437L725 422L732 407L730 398L724 388L714 376L699 399L677 416L649 426L603 426L573 402L562 358L567 314L586 264L616 211L634 189L652 176L669 172L687 178L706 195ZM660 316L665 310L664 304L660 299L640 287L623 289L609 304L608 309L608 313L610 317L627 326L644 326ZM495 5L504 0L522 5L556 24L576 39L579 44L580 50L579 56L535 124L531 128L525 129L519 126L486 104L454 85L450 81L448 76L451 70Z"/><path fill="#c99d4a" transform="translate(193.50 163.00) scale(0.10000 0.10000)" d="M48 0L52 0L52 370L100 420L52 470L52 840L48 840L48 470L0 420L48 370Z"/></svg></div></div>
       <p class="hias nama">Syafiq &amp; Fatihah</p>
-      <p class="hias tema">Hikayat Cinta Abadi</p>
       <p class="tajuk">SABTU, 1 JANUARI 2028</p>
       <p class="tajuk">GERBANG HALL MERU</p>
+      <p class="hias tema">Hikayat Cinta Abadi</p>
     </div>
   </div></div>
   <button class="buka emas" id="buka" type="button">Buka kad</button>
@@ -346,12 +349,32 @@ $("buka").onclick = () => {
 
 /* Animasi: bahagian kad muncul apabila tetamu sampai kepadanya */
 const gerak = matchMedia("(prefers-reduced-motion:no-preference)").matches;
-const unsur = [...document.querySelectorAll("main .hias")];
-document.querySelectorAll("main section > p:not(.hias):not(.ibubapa), main .tempat, main .kotak, main .peta, main .atur li, main form, main h1 .tajuk, main .orang, main #gmap, main #waze").forEach(e => { e.classList.add("lembut"); unsur.push(e); });
+/* Setiap bahagian ada giliran sendiri: tajuk keluar dahulu, kemudian butiran di bawahnya satu demi satu */
+const unsur = [...document.querySelectorAll("main .hias, main .jemput > p, main h1 .tajuk, main .tarikh .bulan, main .kotak, main .atur li, main .duaruang p, main .duaruang .butang, main .peta, main form, main .orang")];
+unsur.forEach(e => { if (!e.matches(".hias")) e.classList.add("lembut"); });
 function mulaAnimasi() {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("nampak"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
+  const giliran = new Map();
+  const jalan = g => {
+    const e = g.tunggu.sort((a, b) => unsur.indexOf(a) - unsur.indexOf(b)).shift();
+    if (!e) { g.sibuk = false; return; }
+    g.sibuk = true; e.classList.add("nampak");
+    setTimeout(jalan, e === g.tajuk ? 950 : e.matches(".hias") ? 700 : e.matches("li") ? 220 : 380, g);
+  };
+  const io = new IntersectionObserver(es => {
+    const kena = new Set();
+    for (const { isIntersecting, target: e } of es) {
+      if (!isIntersecting) continue;
+      const s = e.closest("section");
+      let g = giliran.get(s);
+      if (!g) {
+        g = { tunggu: [], sibuk: false, tajuk: s.querySelector("h2.hias, .bulan") }; giliran.set(s, g);
+        if (g.tajuk) { g.tunggu.push(g.tajuk); io.unobserve(g.tajuk); }
+      }
+      if (e !== g.tajuk) g.tunggu.push(e);
+      io.unobserve(e); kena.add(g);
+    }
+    kena.forEach(g => { if (!g.sibuk) jalan(g); });
+  }, { rootMargin: "0px 0px -8% 0px" });
   unsur.forEach(e => io.observe(e));
 }
 
