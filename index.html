@@ -48,20 +48,20 @@ p{text-wrap:balance}
 .daun::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--emas);opacity:0;transition:opacity .3s}
 .daun.ki::after{right:0}.daun.ka::after{left:0}
 .depan{position:absolute;top:0;width:100vw;height:100%;overflow:hidden;--u:min(1vw,.47vh,6.5px);--o:min(1vw,calc(1.08*var(--u)))}
-.depan .ki-atas{left:auto;right:calc(50% - .5px)}.depan .ka-atas{right:auto;left:calc(50% - .5px)}
+.depan .ki-atas,.depan .ki-bawah{left:auto;right:calc(50% - .5px)}.depan .ka-atas,.depan .ka-bawah{right:auto;left:calc(50% - .5px)}
 .ki .depan{left:0}.ka .depan{right:0}
 .istana{--w:calc(124*var(--u));position:absolute;left:50%;bottom:calc(11*var(--u));width:var(--w);height:calc(var(--w)*.4);margin-left:calc(var(--w)/-2);pointer-events:none}
-.depan .teks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:calc(25*var(--u) + max(0px,(100vh - 213*var(--u))*.4))}
+.depan .teks{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24*var(--u)) 0 calc(42*var(--u))}
 .depan .hias{font-size:calc(7*var(--u))}
-.depan .bulan{--d:calc(50*var(--u));margin:calc(11*var(--u)) 0 calc(11*var(--u))}
-.huruf{width:calc(39*var(--u));height:auto;display:block}
+.depan .bulan{--d:calc(57*var(--u));margin:calc(11*var(--u)) 0 calc(11*var(--u))}
+.huruf{width:calc(44*var(--u));height:auto;display:block}
 .huruf path{fill:var(--merah)}
 .depan .nama{font-size:calc(13.4*var(--u));line-height:1.2;white-space:nowrap}
 .nama,h1 .hias,h2.hias,.kasih{background:var(--kilau);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .18em}
 .depan .tajuk{font-size:calc(4.8*var(--u))}
 .depan .tema{margin:calc(2*var(--u)) 0 0}
 .depan .nama{margin-bottom:calc(1.5*var(--u))}
-.buka{position:absolute;z-index:6;left:50%;bottom:calc(5*min(1vw,.47vh,6.5px) + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:max(18px,calc(5.2*min(1vw,.47vh,6.5px)));cursor:pointer;transition:opacity .25s}
+.buka{position:absolute;z-index:6;left:50%;bottom:calc(26*min(1vw,.47vh,6.5px) + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:max(18px,calc(5.2*min(1vw,.47vh,6.5px)));cursor:pointer;transition:opacity .25s}
 .emas{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.4em 1.5em;border:0;background:var(--kilau);color:var(--dakwat);text-decoration:none;cursor:pointer;
 clip-path:polygon(11px 0,calc(100% - 11px) 0,calc(100% - 11px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 11px,100% 11px,100% calc(100% - 11px),calc(100% - 5px) calc(100% - 11px),calc(100% - 5px) calc(100% - 5px),calc(100% - 11px) calc(100% - 5px),calc(100% - 11px) 100%,11px 100%,11px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 11px),0 calc(100% - 11px),0 11px,5px 11px,5px 5px,11px 5px)}
 .emas:hover{filter:brightness(1.12)}
@@ -101,11 +101,10 @@ h1 .tajuk{display:block;font-size:calc(4.6*var(--u));margin-top:.2em}
 h1 .dan{margin:calc(3*var(--u)) 0;font-size:calc(13*var(--u));line-height:1.1}
 
 /* Tarikh */
-.tarikh .isi{padding-top:calc(30*var(--u));display:grid;gap:calc(26*var(--u))}
-.tarikh .bulan{--d:calc(66*var(--u))}
-.hari{font-family:Tajuk,Georgia,serif;line-height:1.1;color:var(--merah)}
-.hari b{display:block;font-weight:400;font-size:calc(33*var(--u));line-height:.92}
-.hari span{display:block;font-size:calc(7.4*var(--u))}
+.tarikh .isi{display:grid;gap:calc(10*var(--u))}
+.hari{font-family:Tajuk,Georgia,serif;line-height:1.1;color:#fff}
+.hari b{display:block;font-weight:400;font-size:calc(46*var(--u));line-height:1;background:var(--kilau);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hari span{display:block;font-size:calc(9.5*var(--u))}
 .kotak{padding:calc(7*var(--u)) calc(4*var(--u));background:linear-gradient(#1d180ef0,#0d0b07f5);border:2px solid var(--emas-tua);outline:1px solid var(--emas-tua);outline-offset:-9px}
 .masa{font-size:calc(5.8*var(--u));color:#fff}
 .kal{display:grid;grid-template-columns:repeat(7,1fr);margin:calc(4*var(--u)) 0 0;font-size:calc(4.9*var(--u));font-variant-numeric:lining-nums}
@@ -160,7 +159,7 @@ form ::placeholder{color:#b3a684;opacity:1}
 main{overflow-x:clip}
 .debu{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 
-@media (min-aspect-ratio:1/1){.depan{--o:min(1vw,.72vh)}.depan .ki-atas{left:0;right:auto}.depan .ka-atas{right:0;left:auto}.depan .sudut{-webkit-mask:var(--pudar);mask:var(--pudar)}}
+@media (min-aspect-ratio:1/1){.depan{--u:min(1vw,.555vh,8px);--o:min(1vw,.72vh)}.depan .teks{padding:calc(6*var(--u)) 0 calc(35*var(--u))}.buka{bottom:calc(10*min(1vw,.555vh,8px))}.depan .ki-atas,.depan .ki-bawah{left:0;right:auto}.depan .ka-atas,.depan .ka-bawah{right:0;left:auto}.depan .sudut{-webkit-mask:var(--pudar);mask:var(--pudar)}}
 .ki-atas,.ki-bawah{--pudar:linear-gradient(90deg,#000 72%,#0000 97%)}.ka-atas,.ka-bawah{--pudar:linear-gradient(270deg,#000 72%,#0000 97%)}
 @media (min-width:860px){
   .rangka .sudut{-webkit-mask:var(--pudar);mask:var(--pudar)}
@@ -170,7 +169,7 @@ main{overflow-x:clip}
   h1 .dan{margin:0}
   .ibubapa .hias{display:inline-block;margin:0 .6em}
   .tarikh .isi{grid-template-columns:1fr 1fr;align-items:center;gap:90px;padding-bottom:110px}
-  .tarikh .bulan{--d:320px}
+  .hari b{font-size:300px}.hari span{font-size:58px}
   .atur{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:70px;width:fit-content}
   .atur li:nth-child(5)::before{display:none}
   .duaruang{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
@@ -220,8 +219,7 @@ main{overflow-x:clip}
 
 <div class="pintu" id="pintu">
   <div class="daun ki"><div class="depan">
-    <svg class="istana" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true"><use href="#istana" width="800" height="320"/></svg>
-    <svg class="sudut ki-atas" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#ka1"/></svg><svg class="sudut ka-atas" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#ka2"/></svg>
+    <svg class="sudut ki-atas" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#ka1"/></svg><svg class="sudut ka-atas" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#ka2"/></svg><svg class="sudut ki-bawah" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#kb1"/></svg><svg class="sudut ka-bawah" viewBox="0 0 171.5 167" aria-hidden="true"><use href="#kb2"/></svg>
     <div class="teks">
       <p class="hias">Majlis Perkahwinan</p>
       <div class="bulan"><svg class="cakera" viewBox="0 0 400 400" aria-hidden="true"><use href="#bulan"/><g class="pagar"><use href="#pagar"/></g></svg><div class="dalam"><svg class="huruf" viewBox="98 160 205 90" role="img" aria-label="Syin dan Fa, huruf awal Syafiq dan Fatihah"><path fill="#e6c77c" transform="translate(99.33 163.10) scale(0.09600 0.09600)" d="M739 309L744 298L753 297L764 305L774 321L781 343L783 370L779 423L768 471L750 509L742 519L731 527L719 532L692 534L662 525L630 506L598 543L559 565L515 570L510 615L506 637L496 678L490 697L474 732L450 765L420 793L349 838L272 865L193 873L106 856L42 809L4 734L0 706L1 671L7 631L19 585L37 538L60 489L65 483L70 481L76 482L80 487L81 493L56 561L44 609L45 639L75 700L129 738L203 750L315 739L404 701L465 639L462 597L447 547L422 493L418 483L417 474L419 466L457 396L463 390L472 392L487 409L502 434L511 453L568 449L611 415L641 342L646 335L653 334L663 341L667 360L663 390L684 400L707 406L731 408L730 403L722 389L721 378ZM636 106L640 102L646 100L664 106L698 125L718 140L722 145L723 151L721 156L678 225L673 229L668 230L662 228L648 217L621 201L593 245L589 249L583 250L511 206L507 202L506 197L508 192L552 127L563 122L583 128L611 144ZM573 5L577 2L583 0L600 5L623 17L645 31L658 44L659 50L657 56L614 124L609 128L604 129L598 126L528 81L527 76L529 71Z"/><path fill="#e6c77c" transform="translate(222.50 171.19) scale(0.10300 0.10300)" d="M725 223L738 246L749 273L757 301L763 331L768 366L771 401L771 427L768 450L762 470L739 508L702 544L652 577L594 606L526 631L454 650L380 664L308 673L243 676L117 659L34 607L1 522L0 510L1 484L6 455L18 414L27 392L38 376L48 366L56 361L63 363L67 369L66 379L41 442L45 484L70 515L141 548L239 562L356 556L469 535L581 500L684 453L709 437L725 422L732 407L730 398L724 388L714 376L699 399L677 416L649 426L603 426L573 402L562 358L567 314L586 264L616 211L634 189L652 176L669 172L687 178L706 195ZM660 316L665 310L664 304L660 299L640 287L623 289L609 304L608 309L608 313L610 317L627 326L644 326ZM495 5L504 0L522 5L556 24L576 39L579 44L580 50L579 56L535 124L531 128L525 129L519 126L486 104L454 85L450 81L448 76L451 70Z"/><path fill="#c99d4a" transform="translate(193.50 163.00) scale(0.10000 0.10000)" d="M48 0L52 0L52 370L100 420L52 470L52 840L48 840L48 470L0 420L48 370Z"/></svg></div></div>
@@ -257,7 +255,7 @@ main{overflow-x:clip}
       </h1>
     </section>
     <section class="tarikh"><div class="isi">
-      <div class="bulan"><svg class="cakera" viewBox="0 0 400 400" aria-hidden="true"><use href="#bulan"/><g class="pagar"><use href="#pagar"/></g></svg><p class="dalam hari"><span>Sabtu</span><b>1</b><span>Januari 2028</span></p></div>
+      <p class="hari"><span>Sabtu</span><b>1</b><span>Januari 2028</span></p>
       <div class="kotak">
         <p class="masa">11.00 pagi hingga 4.00 petang</p>
         <div class="kal" id="kal" role="img" aria-label="Kalendar Januari 2028, Sabtu 1 Januari ditanda"></div>
@@ -353,7 +351,7 @@ $("buka").onclick = () => {
 /* Animasi: bahagian kad muncul apabila tetamu sampai kepadanya */
 const gerak = matchMedia("(prefers-reduced-motion:no-preference)").matches;
 /* Setiap bahagian ada giliran sendiri: tajuk keluar dahulu, kemudian butiran di bawahnya satu demi satu */
-const unsur = [...document.querySelectorAll("main .hias, main .jemput > p, main h1 .tajuk, main .tarikh .bulan, main .kotak, main .atur li, main .duaruang p, main .duaruang .butang, main .peta, main form, main .orang")];
+const unsur = [...document.querySelectorAll("main .hias, main .jemput > p, main h1 .tajuk, main .hari, main .kotak, main .atur li, main .duaruang p, main .duaruang .butang, main .peta, main form, main .orang")];
 unsur.forEach(e => { if (!e.matches(".hias")) e.classList.add("lembut"); });
 function mulaAnimasi() {
   const giliran = new Map();
@@ -370,7 +368,7 @@ function mulaAnimasi() {
       const s = e.closest("section");
       let g = giliran.get(s);
       if (!g) {
-        g = { tunggu: [], sibuk: false, tajuk: s.querySelector("h2.hias, .bulan") }; giliran.set(s, g);
+        g = { tunggu: [], sibuk: false, tajuk: s.querySelector("h2.hias, .hari") }; giliran.set(s, g);
         if (g.tajuk) { g.tunggu.push(g.tajuk); io.unobserve(g.tajuk); }
       }
       if (e !== g.tajuk) g.tunggu.push(e);
