@@ -101,10 +101,10 @@ h1 .tajuk{display:block;font-size:calc(4.6*var(--u));margin-top:.2em}
 h1 .dan{margin:calc(3*var(--u)) 0;font-size:calc(13*var(--u));line-height:1.1}
 
 /* Tarikh */
-.tarikh .isi{display:grid;gap:calc(10*var(--u))}
+.tarikh .isi{display:grid;gap:calc(7*var(--u))}
 .hari{font-family:Tajuk,Georgia,serif;line-height:1.1;color:#fff}
-.hari b{display:block;font-weight:400;font-size:calc(46*var(--u));line-height:1;background:var(--kilau);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hari span{display:block;font-size:calc(9.5*var(--u))}
+.hari b{display:block;font-weight:400;font-size:calc(10*var(--u));line-height:1.25;background:var(--kilau);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hari span{display:block;font-size:calc(6*var(--u))}
 .kotak{padding:calc(7*var(--u)) calc(4*var(--u));background:linear-gradient(#1d180ef0,#0d0b07f5);border:2px solid var(--emas-tua);outline:1px solid var(--emas-tua);outline-offset:-9px}
 .masa{font-size:calc(5.8*var(--u));color:#fff}
 .kal{display:grid;grid-template-columns:repeat(7,1fr);margin:calc(4*var(--u)) 0 0;font-size:calc(4.9*var(--u));font-variant-numeric:lining-nums}
@@ -168,8 +168,7 @@ main{overflow-x:clip}
   h1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
   h1 .dan{margin:0}
   .ibubapa .hias{display:inline-block;margin:0 .6em}
-  .tarikh .isi{grid-template-columns:1fr 1fr;align-items:center;gap:90px;padding-bottom:110px}
-  .hari b{font-size:300px}.hari span{font-size:58px}
+  .tarikh .isi{max-width:560px}
   .atur{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:70px;width:fit-content}
   .atur li:nth-child(5)::before{display:none}
   .duaruang{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
@@ -255,7 +254,7 @@ main{overflow-x:clip}
       </h1>
     </section>
     <section class="tarikh"><div class="isi">
-      <p class="hari"><span>Sabtu</span><b>1</b><span>Januari 2028</span></p>
+      <p class="hari"><span>Sabtu</span><b>1 Januari 2028</b></p>
       <div class="kotak">
         <p class="masa">11.00 pagi hingga 4.00 petang</p>
         <div class="kal" id="kal" role="img" aria-label="Kalendar Januari 2028, Sabtu 1 Januari ditanda"></div>
